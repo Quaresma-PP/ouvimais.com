@@ -1,0 +1,45 @@
+/* Estilo comum da matéria (/materia/) e da página de vendas (/oferta/) da Ouvi Mais. Design system: Design/Design System.md */
+@font-face{font-family:Spartan;src:url(../fontes/league-spartan.ttf);font-weight:100 900;font-display:swap}
+@font-face{font-family:Figtree;src:url(../fontes/figtree.ttf);font-weight:300 900;font-display:swap}
+:root{--azul:#0A5BFF;--coral:#FF6B4A;--marinho:#0A2540;--nevoa:#F3F6FB;--azul-claro:#E6EEFF;--grafite:#4A5568;--linha:#DDE4EE;--verde:#16A34A}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--marinho);font:18px/1.6 Figtree,system-ui,-apple-system,"Segoe UI",sans-serif}
+img,video{max-width:100%;display:block}
+a{color:var(--azul)}
+h1,h2,h3{font-family:Spartan,Figtree,sans-serif;font-weight:800;letter-spacing:-.02em;line-height:1.12;text-wrap:balance;margin:0}
+p{margin:0 0 1em}
+.pt{color:var(--coral)}
+.wrap{max-width:720px;margin:0 auto;padding:0 18px}
+.largo{max-width:1040px}
+.btn{display:block;width:100%;text-align:center;background:var(--verde);color:#fff;text-decoration:none;font:800 20px/1.2 Figtree,sans-serif;padding:18px 20px;border-radius:14px;box-shadow:0 6px 0 #0f7a36;transition:transform .1s}
+.btn:active{transform:translateY(3px);box-shadow:0 3px 0 #0f7a36}
+.btn small{display:block;font-weight:600;font-size:14px;opacity:.92;margin-top:4px}
+.midia{margin:22px 0;border-radius:16px;overflow:hidden;background:var(--nevoa)}
+.midia video,.midia img{width:100%;height:auto}
+.legenda{font-size:14px;color:var(--grafite);padding:10px 14px;background:var(--nevoa);margin:0}
+.faixa{background:var(--azul);color:#fff;text-align:center;font-weight:700;font-size:15px;padding:9px 12px}
+.selos{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px;margin:22px 0}
+.selos img{width:min(100%,310px);height:auto;flex:none}
+.selo-ra{display:grid;align-items:center;gap:16px;margin:32px 0;scroll-margin-top:80px}
+.selo-ra > img{width:min(100%,180px);height:auto;margin:0 auto}
+section.selo-ra h2{font-size:clamp(25px,3.6vw,30px);margin:0 0 12px}
+.selo-ra p{font-size:18px;line-height:1.55;margin:0}
+.selo-ra p + p{margin-top:12px}
+.selo-ra a{color:#06489f;text-decoration:underline;text-underline-offset:.15em}
+@media (min-width:720px){.selo-ra{grid-template-columns:minmax(150px,190px) minmax(0,1fr);gap:28px}}
+.aviso-inserir{background:#FFF7D6;border:2px dashed #E0B400;color:#6B5400;border-radius:12px;padding:14px;font-size:15px}
+.faq details{border-bottom:1px solid var(--linha);padding:14px 0}
+.faq summary{font-weight:800;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.faq summary::after{content:"+";color:var(--azul);font-size:22px;line-height:1}
+.faq details[open] summary::after{content:"–"}
+.faq details p{margin:10px 0 0;color:var(--grafite)}
+footer{background:var(--marinho);color:#C9D6E8;font-size:14px;padding:30px 0 40px;margin-top:40px}
+footer img{height:30px;width:auto;margin-bottom:14px}
+footer .pagamentos{display:block;width:fit-content;max-width:100%;padding:7px 10px;background:#fff;border-radius:8px}
+footer .pagamentos img{display:block;width:365px;max-width:100%;height:auto;margin:0}
+@media (max-width:419px){footer .pagamentos img{width:245px}}
+@media (min-width:520px){.selos img{width:min(310px,calc((100% - 10px) / 2))}}
+@media (min-width:720px){.selos img{width:min(310px,calc((100% - 20px) / 3))}}
+
+picture{display:block}

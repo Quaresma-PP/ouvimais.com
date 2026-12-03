@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Por que quem passou dos 60 está trocando o aparelho de clínica por este recarregável</title>
+<meta name="description" content="Pequeno como a ponta do dedo, recarregável e sem consulta: o aparelho auditivo para o dia a dia.">
+
+<link rel="icon" href="../favicon.ico">
+<link rel="stylesheet" href="../pv/estilo.css">
+<style>
+/* Layout: matéria de portal (coluna única de leitura), vídeos curtos em loop como GIF, CTA para /oferta/ */
+.topo{border-bottom:1px solid var(--linha);background:#fff}
+.topo .wrap{display:flex;align-items:center;justify-content:space-between;height:56px}
+.portal{font:800 20px Spartan,sans-serif;letter-spacing:-.02em}.portal span{color:var(--azul)}
+.pub{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--grafite);border:1px solid var(--linha);border-radius:99px;padding:3px 10px}
+.cat{display:inline-block;margin:22px 0 10px;font-size:13px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--azul)}
+h1{font-size:clamp(28px,6.4vw,42px)}
+.linha-fina{font-size:19px;color:var(--grafite);margin:14px 0 18px}
+.autor{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--grafite);padding:12px 0;border-top:1px solid var(--linha);border-bottom:1px solid var(--linha)}
+.autor img{width:46px;height:46px;border-radius:50%;object-fit:cover}
+.autor b{color:var(--marinho);display:block;font-size:15px}
+article h2{font-size:clamp(23px,5vw,30px);margin:38px 0 14px}
+article p{font-size:19px}
+.destaque{background:var(--azul-claro);border-left:5px solid var(--azul);border-radius:0 14px 14px 0;padding:16px 18px;margin:22px 0;font-size:19px;font-weight:600}
+.num{counter-reset:n;list-style:none;padding:0;margin:18px 0}
+.num li{counter-increment:n;position:relative;padding:0 0 18px 54px}
+.num li::before{content:counter(n);position:absolute;left:0;top:0;width:38px;height:38px;border-radius:50%;background:var(--azul);color:#fff;font:800 19px/38px Spartan,sans-serif;text-align:center}
+.num b{display:block;font-size:19px}
+.passos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:20px 0}
+.passos figure{margin:0}.passos img{border-radius:12px;aspect-ratio:1;object-fit:cover;width:100%}
+.passos figcaption{font-size:14px;font-weight:700;text-align:center;margin-top:6px}
+.preco{border:2px solid var(--azul);border-radius:18px;padding:22px 18px;margin:26px 0;text-align:center}
+.preco .de{color:var(--grafite);font-size:17px}.preco .de s{color:#B4232A}
+.preco .por{font:800 46px Spartan,sans-serif;color:var(--marinho);margin:6px 0}
+.hoje{background:#FFF1EC;color:#A8361A;border-left:5px solid var(--coral);border-radius:0 12px 12px 0;padding:12px 16px 12px 44px;font-weight:700;margin:18px 0;text-align:left;position:relative;cursor:default;user-select:text}.hoje::before{content:'';position:absolute;left:14px;top:50%;width:20px;height:20px;margin-top:-10px;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FF6B4A' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='9.5'/%3E%3Cpath d='M12 7v5l3 2'/%3E%3C/svg%3E")}
+.pros{display:grid;gap:12px;margin:18px 0}
+.pros div{border-radius:14px;padding:16px 18px}
+.pros .s{background:#EAF7EF}.pros .n{background:#FDEDEA}
+.pros ul{margin:8px 0 0;padding-left:20px}
+.pros li{margin:4px 0;font-size:17px}
+.depo{display:grid;gap:12px;margin:18px 0}
+/* Oferta dentro da matéria: cor + kit + botão direto para o checkout */
+.oferta{border:2px solid var(--azul);border-radius:20px;padding:18px;margin:26px 0;background:#fff;scroll-margin-top:16px}
+.oferta .foto{border-radius:14px;overflow:hidden;background:var(--nevoa);aspect-ratio:1;margin-bottom:12px}
+.oferta .foto img{width:100%;height:100%;object-fit:cover}
+.oferta .rot{font-weight:800;font-size:15px;margin:14px 0 8px}
+.cores{display:flex;gap:10px}
+.cores button{flex:1;display:flex;align-items:center;justify-content:center;gap:10px;border:2px solid var(--linha);background:#fff;border-radius:12px;padding:12px;font:700 16px Figtree,sans-serif;color:var(--marinho);cursor:pointer}
+.cores button.ativo{border-color:var(--azul);background:var(--azul-claro)}
+.cores i{width:20px;height:20px;border-radius:50%;border:1px solid #C5CFDB}
+.kits{display:grid;gap:12px}
+.kit{display:block;position:relative;border:2px solid var(--linha);border-radius:16px;padding:14px 16px;cursor:pointer;background:#fff}
+.kit input{position:absolute;opacity:0}
+.kit.ativo{border-color:var(--azul);background:#F7FAFF;box-shadow:0 0 0 3px var(--azul-claro)}
+.kit .l1{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.kit b{font-size:19px}.kit .valor{font:800 26px Spartan,sans-serif}
+.kit .l2{display:flex;justify-content:space-between;gap:10px;color:var(--grafite);font-size:15px;margin-top:4px}
+.kit .eco{color:var(--verde);font-weight:800;white-space:nowrap}
+.etq{position:absolute;top:-11px;right:14px;background:var(--coral);color:#fff;font-size:12px;font-weight:800;padding:3px 10px;border-radius:99px;text-transform:uppercase}
+.oferta .btn{margin-top:16px}
+.confia{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;font-size:14px;color:var(--grafite);margin-top:12px}
+@media (min-width:760px){.pros{grid-template-columns:1fr 1fr}}
+
+.cena-casa{margin:22px 0 30px}
+.cena-casa img{display:block;width:100%;height:auto;border-radius:14px}
+.cena-casa h3{margin:14px 0 4px;font-size:22px}
+.cena-casa p{margin:0;line-height:1.55}
+.atendimento-loja{padding:18px 20px;background:#f0f5fa;border-radius:12px;overflow-wrap:anywhere}
+.atendimento-loja a{color:#06489f;text-decoration:underline}
+footer .contato-loja{color:inherit;text-decoration:underline}
+
+</style>
+</head>
+<body>
+<header class="topo"><div class="wrap"><div class="portal">Bem-Estar <span>60+</span></div><span class="pub">Publicidade</span></div></header>
+
+<main class="wrap">
+<article>
+<span class="cat">Saúde auditiva</span>
+<h1>Por que quem passou dos 60 está trocando o aparelho de clínica por este recarregável do tamanho da ponta do dedo</h1>
+<p class="linha-fina">Sem consulta, sem pilha e quase invisível na orelha. Ele custa uma fração do preço dos aparelhos de clínica.</p>
+<div class="autor"><img src="../pv/img-autor-jornalista.jpg" alt="" width="46" height="46"><div><b>Ricardo Almeida</b>Redação Bem-Estar 60+ · atualizado em <span class="data-hoje">hoje</span></div></div>
+
+<div class="midia"><picture class="anim"><source srcset="../pv/v01-problema.avif" type="image/avif"><img src="../pv/v01-problema.gif" alt="" width="960" height="540" loading="eager" fetchpriority="high" decoding="async" style="background:#eef3f8 url(../pv/v01-problema.jpg) center/cover"></picture></div>
+
+<p>Você já reparou que ele parou de rir das piadas no almoço de domingo? Que a TV está cada vez mais alta? Que ele pede para repetir, uma, duas, três vezes, até que desiste e fica olhando para o prato?</p>
+<p>Isso acontece em milhões de casas brasileiras. A perda de audição chega devagar, e quem sofre quase nunca é quem percebe primeiro. Quem percebe é a família.</p>
+<p>O pior é o que vem junto: a pessoa começa a evitar conversas, deixa de atender o telefone, se isola. Não porque quer, mas porque cansa não entender.</p>
+
+<h2>O problema é que o aparelho de clínica custa uma fortuna</h2>
+<p>Quem já foi atrás sabe. Entre consulta, exames, adaptação e o aparelho em si, um par na clínica costuma passar de <b>R$ 5.000</b>, e os modelos intermediários chegam a <b>R$ 20.000</b>. Muitos ainda usam pilhas pequenas, que precisam ser trocadas toda semana.</p>
+<p>Resultado: muita gente adia por anos, ou compra, acha desconfortável e larga na gaveta.</p>
+<div class="destaque">Foi pensando nisso que uma marca brasileira decidiu vender o aparelho direto da fábrica, sem clínica no meio.</div>
+
+<h2>Conheça o Ouvi Mais</h2>
+<p>O Ouvi Mais é um aparelho auditivo <b>intra-auricular</b>: ele fica dentro da orelha, rente, e tem o tamanho da ponta de um dedo. Quem está do lado quase não percebe.</p>
+<div class="midia"><picture class="anim"><source srcset="../pv/v07-discreto.avif" type="image/avif"><img src="../pv/v07-discreto.gif" alt="" width="960" height="540" loading="lazy" decoding="async" style="background:#eef3f8 url(../pv/v07-discreto.jpg) center/cover"></picture><p class="legenda">De longe, ninguém vê. Só bem de perto aparece o aparelho, lá dentro da orelha.</p></div>
+<p>Ele é recarregável: você não compra pilha nunca mais. E vem num estojo de bolso, um pouco maior que o próprio par, que carrega os aparelhos enquanto você dorme.</p>
+
+<h2>Como funciona o Sistema VozClara</h2>
+<p>Dentro de cada aparelho há um chip digital que faz duas coisas ao mesmo tempo: <b>realça a voz de quem fala com você</b> e <b>abaixa o barulho de fundo</b>. Ele também corta a microfonia, aquele apito chato dos aparelhos baratos.</p>
+<div class="midia"><picture class="anim"><source srcset="../pv/v03-mecanismo.avif" type="image/avif"><img src="../pv/v03-mecanismo.gif" alt="" width="960" height="540" loading="lazy" decoding="async" style="background:#eef3f8 url(../pv/v03-mecanismo.jpg) center/cover"></picture></div>
+<p>Na prática: num restaurante cheio, no ônibus ou na igreja, a conversa continua clara e o barulho fica para trás.</p>
+<div class="midia"><picture class="anim"><source srcset="../pv/v09-menos-ruido.avif" type="image/avif"><img src="../pv/v09-menos-ruido.gif" alt="" width="960" height="540" loading="lazy" decoding="async" style="background:#eef3f8 url(../pv/v09-menos-ruido.jpg) center/cover"></picture><p class="legenda">O barulho fica para trás. A conversa fica.</p></div>
+
+<h2>É tão simples que qualquer pessoa usa</h2>
+<div class="passos">
+<figure><img src="../pv/img-passo-1-tirar.jpg" alt="Tirando o aparelho do estojo"><figcaption>1. Tire do estojo</figcaption></figure>
+<figure><img src="../pv/img-passo-2-colocar.jpg" alt="Colocando o aparelho na orelha"><figcaption>2. Coloque na orelha</figcaption></figure>
+<figure><img src="../pv/img-passo-3-volume.jpg" alt="Ajustando o volume"><figcaption>3. Ajuste o volume</figcaption></figure>
+</div>
+<p>Ele <b>liga sozinho</b> quando sai do estojo e desliga sozinho quando volta. Não tem aplicativo, não tem botão complicado. O volume é uma rodinha física em cada aparelho, e ele lembra o último volume que você usou.</p>
+<div class="midia"><picture class="anim"><source srcset="../pv/v04-facil.avif" type="image/avif"><img src="../pv/v04-facil.gif" alt="" width="960" height="540" loading="lazy" decoding="async" style="background:#eef3f8 url(../pv/v04-facil.jpg) center/cover"></picture></div>
+
+<h2>3 coisas que nenhum aparelho barato faz</h2>
+<ol class="num">
+<li><b>Bateria para o dia inteiro</b>Mais de 25 horas por carga. Com o estojo, são mais de 90 horas longe da tomada. O estojo carrega por cabo USB-C, o mesmo do celular.</li>
+<li><b>À prova d'água até 3 metros</b>Suor, chuva, esqueceu no banho: ele aguenta até 3 metros debaixo d'água.</li>
+<li><b>Serve em qualquer orelha</b>Vem com ponteiras de silicone em 3 tamanhos. Você escolhe a que fica mais confortável.</li>
+</ol>
+<div class="midia"><picture class="anim"><source srcset="../pv/v05-recarga.avif" type="image/avif"><img src="../pv/v05-recarga.gif" alt="" width="960" height="540" loading="lazy" decoding="async" style="background:#eef3f8 url(../pv/v05-recarga.jpg) center/cover"></picture><p class="legenda">À noite, encaixa no estojo magnético e carrega.</p></div>
+<div class="midia"><picture class="anim"><source srcset="../pv/v10-resistente.avif" type="image/avif"><img src="../pv/v10-resistente.gif" alt="" width="960" height="540" loading="lazy" decoding="async" style="background:#eef3f8 url(../pv/v10-resistente.jpg) center/cover"></picture><p class="legenda">Molhou? Continua funcionando.</p></div>
+
+<section id="em-casa"><h2>Uma conversa de casa</h2><figure class="cena-casa"><img src="../pv/chamado-do-neto.webp" width="1100" height="730" loading="lazy" alt="Avô à mesa da cozinha olha para o neto, que segura um carrinho na porta da sala."></figure><h3>O chamado que vem da sala</h3><p>Com o avô tomando café na cozinha, o neto aparece na porta com um carrinho na mão. “Vô, olha a roda que eu troquei!” Na sua casa, quem costuma chamar você de outro cômodo?</p><div class="midia"><picture class="anim"><source srcset="../pv/v02-antes-depois.avif" type="image/avif"><img src="../pv/v02-antes-depois.gif" alt="" width="960" height="540" loading="lazy" decoding="async" style="background:#eef3f8 url(../pv/v02-antes-depois.jpg) center/cover"></picture></div></section>
+
+<h2>Quanto custa?</h2>
+<p>Como o Ouvi Mais é vendido só pelo site oficial, direto da fábrica, sem clínica, sem consulta e sem intermediário, o preço fica muito abaixo do que se paga numa clínica.</p>
+<div class="preco">
+<div class="de">Aparelho de clínica: <s>a partir de R$ 5.000</s></div>
+<div>Par Ouvi Mais por</div>
+<div class="por">R$ 297</div>
+<div class="de">no Pix ou em até 12x no cartão · frete grátis</div>
+</div>
+<div class="hoje">Somente hoje, <span class="data-hoje">hoje</span>: leve 2 pares por R$ 497. Um para você e outro para quem você ama.</div>
+<section class="oferta" id="oferta">
+<div class="foto"><img id="foto-oferta" src="../pv/branco-01-kit-2-pares.jpg" alt="Kit Ouvi Mais" width="1000" height="1000"></div>
+<div class="rot">1. Escolha a cor</div>
+<div class="cores" id="cores">
+<button type="button" data-cor="branco" class="ativo"><i style="background:#F4F1EA"></i>Branco</button>
+<button type="button" data-cor="escuro"><i style="background:#1B2A44"></i>Escuro</button>
+</div>
+<div class="rot">2. Escolha o kit</div>
+<div class="kits">
+<label class="kit" data-kit="1"><input type="radio" name="kit" value="1"><div class="l1"><b>1 par</b><span class="valor">R$ 297</span></div><div class="l2"><span>2 aparelhos + estojo + cabo + ponteiras</span></div></label>
+<label class="kit ativo" data-kit="2"><span class="etq">Leve 2 · economize R$ 97</span><input type="radio" name="kit" value="2" checked><div class="l1"><b>2 pares</b><span class="valor">R$ 497</span></div><div class="l2"><span>Um para você e outro para quem você ama</span><span class="eco">R$ 248,50 o par</span></div></label>
+</div>
+<a class="btn" id="btn-comprar" aria-disabled="true">Comprar agora no site oficial<small>Frete grátis · Pix ou cartão em até 12x</small></a>
+<div class="confia"><span>🔒 Compra segura</span><span>90 dias para testar</span><span>10 anos de garantia</span></div>
+</section>
+
+<h2>Garantia: 90 dias para testar e 10 anos de garantia</h2>
+<p>Você tem <b>90 dias</b> para usar em casa. Se não gostar, devolve e recebe o dinheiro de volta. E contra defeito de fabricação, o Ouvi Mais tem <b>10 anos de garantia</b>.</p>
+<div class="selos"><img src="../pv/selo-garantia.png" alt="Garantia de 90 dias" loading="lazy" width="760" height="220"><img src="../pv/selo-prova-dagua.png" alt="À prova d'água até 3 metros" loading="lazy" width="760" height="220"><img src="../pv/selo-frete-gratis.png" alt="Frete grátis" loading="lazy" width="760" height="220"></div>
+<section class="selo-ra" id="reclame-aqui" aria-labelledby="titulo-ra1000">
+  <img src="../pv/ra1000-previa.png" alt="RA1000 Reclame AQUI" width="2029" height="1055" loading="lazy">
+  <div>
+    <h2 id="titulo-ra1000">Qualidade e Confiança que Você Pode Comprovar com o Ouvi Mais</h2>
+    <p>O <strong>RA1000 do Reclame AQUI é sinônimo de excelência e compromisso com os clientes.</strong> Com um atendimento dedicado, garantimos a sua satisfação. Você tem 90 dias para testar o Ouvi Mais em casa. Se não gostar, devolvemos o seu dinheiro. Somos transparentes e estamos sempre prontos para ajudar com qualquer dúvida ou necessidade. Escolha o Ouvi Mais e experimente a qualidade que só nós podemos oferecer!</p>
+  </div>
+</section>
+
+<h2>Vale a pena?</h2>
+<p><b>100% sim.</b> Pelo preço de uma consulta, você leva um aparelho recarregável, discreto e com garantia de 10 anos.</p>
+<div class="pros">
+<div class="s"><b>Prós</b><ul><li>Pequeno, fica dentro da orelha</li><li>Recarregável, sem pilha</li><li>Liga e desliga sozinho</li><li>À prova d'água até 3 m</li><li>90 dias para testar, 10 anos de garantia</li></ul></div>
+<div class="n"><b>Contras</b><ul><li>Disponível apenas no site oficial</li></ul></div>
+</div>
+
+<h2>Perguntas frequentes</h2>
+<div class="faq">
+<details><summary>Preciso de consulta ou receita?</summary><p>Não. O Ouvi Mais é vendido direto ao consumidor. É só tirar do estojo, escolher a ponteira e ajustar o volume.</p></details>
+<details><summary>Quanto tempo dura a bateria?</summary><p>Mais de 25 horas por carga. Com as recargas do estojo, são mais de 90 horas.</p></details>
+<details><summary>Posso tomar banho com ele?</summary><p>Pode molhar: ele é à prova d'água até 3 metros.</p></details>
+<details><summary>Ele aparece muito?</summary><p>Não. Ele fica dentro da orelha e tem o tamanho da ponta de um dedo. Existe na cor branca e na escura.</p></details>
+<details><summary>Quanto tempo demora para chegar?</summary><p>O frete é grátis pelos Correios e o prazo é de 2 a 4 semanas, com código de rastreio.</p></details>
+<details><summary>E se eu não gostar?</summary><p>Você tem 90 dias para testar. Se não gostar, devolve e recebe o dinheiro de volta.</p></details>
+</div>
+
+<div class="hoje" style="margin-top:28px">Oferta de hoje, <span class="data-hoje">hoje</span>: frete grátis e 2 pares por R$ 497.</div>
+<a class="btn" href="#oferta">Garantir o meu Ouvi Mais<small>Site oficial · compra segura</small></a>
+</article>
+</main>
+
+<footer><div class="wrap"><img src="../marca/ouvimais-horizontal-negativo.svg" alt="Ouvi Mais"><p>SCL Negócios Digitais Ltda. · CNPJ 69.383.878/0001-50<br><a class="contato-loja" href="mailto:rocketagencia@gmail.com">Atendimento da loja</a></p><p>COMPRA SEGURA PROCESSADA PELA Appmax Plataforma de Vendas Ltda.<br>© 2026 Ouvi Mais. Todos os direitos reservados.</p>
+<picture class="pagamentos">
+<source media="(max-width: 419px)" srcset="../pv/pagamentos-compacto.webp" width="349" height="99">
+<img src="../pv/pagamentos.webp" width="565" height="46" loading="lazy" decoding="async" alt="Formas de pagamento: Visa, Mastercard, Elo, American Express, Hipercard, Diners Club e Pix.">
+</picture>
+</div></footer>
+
+<script>
+(function(){var d=new Date(),t=d.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit',year:'numeric'});document.querySelectorAll('.data-hoje').forEach(function(e){e.textContent=t});
+var cor='branco',kit='2',foto=document.getElementById('foto-oferta');
+function atualiza(){foto.src='../pv/'+cor+'-01-kit-'+(kit==='2'?'2-pares':'1-par')+'.jpg'}
+document.querySelectorAll('#cores button').forEach(function(b){b.onclick=function(){cor=b.dataset.cor;document.querySelectorAll('#cores button').forEach(function(x){x.classList.toggle('ativo',x===b)});atualiza()}});
+document.querySelectorAll('.kit').forEach(function(l){l.addEventListener('click',function(){kit=l.dataset.kit;l.querySelector('input').checked=true;document.querySelectorAll('.kit').forEach(function(x){x.classList.toggle('ativo',x===l)});atualiza()})});
+atualiza();})();
+</script>
+</body>
+</html>

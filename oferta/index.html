@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ouvi Mais · Aparelho auditivo recarregável · Site oficial</title>
+<meta name="description" content="Aparelho auditivo recarregável Ouvi Mais: pequeno, fica dentro da orelha, à prova d'água e com 10 anos de garantia. Frete grátis.">
+<link rel="icon" href="../favicon.ico">
+<link rel="stylesheet" href="../pv/estilo.css">
+<style>
+/* Layout: página de vendas única. Topo com galeria + escolha de cor + 2 kits, depois benefícios com vídeos, caixa, ficha, garantia, FAQ */
+.cab{background:#fff;border-bottom:1px solid var(--linha);position:sticky;top:0;z-index:5}
+.cab .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.cab img{height:30px;width:auto}
+.cab a.mini{background:var(--verde);color:#fff;text-decoration:none;font-weight:800;font-size:15px;padding:9px 14px;border-radius:10px}
+.topo{display:grid;gap:26px;padding:22px 0 10px}
+.galeria .principal{border-radius:18px;overflow:hidden;background:var(--nevoa);aspect-ratio:1}
+.galeria .principal img{width:100%;height:100%;object-fit:cover}
+.miniaturas{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:8px}
+.miniaturas button{padding:0;border:2px solid transparent;border-radius:10px;overflow:hidden;background:var(--nevoa);cursor:pointer;aspect-ratio:1}
+.miniaturas button.ativo{border-color:var(--azul)}
+.miniaturas img{width:100%;height:100%;object-fit:cover}
+.marca-tag{font-size:13px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--azul)}
+h1{font-size:clamp(28px,6vw,40px);margin:6px 0 12px}
+.bullets{list-style:none;padding:0;margin:0 0 18px}
+.bullets li{padding:5px 0 5px 30px;position:relative;font-size:17px}
+.bullets li::before{content:"";position:absolute;left:0;top:10px;width:20px;height:20px;border-radius:50%;background:var(--azul-claro) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230A5BFF' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/13px no-repeat}
+.rotulo{font-weight:800;font-size:15px;margin:16px 0 8px}
+.cores{display:flex;gap:10px}
+.cores button{flex:1;display:flex;align-items:center;justify-content:center;gap:10px;border:2px solid var(--linha);background:#fff;border-radius:12px;padding:12px;font:700 16px Figtree,sans-serif;color:var(--marinho);cursor:pointer}
+.cores button.ativo{border-color:var(--azul);background:var(--azul-claro)}
+.cores i{width:20px;height:20px;border-radius:50%;border:1px solid #C5CFDB}
+.kits{display:grid;gap:12px;margin-top:6px}
+.kit{display:block;position:relative;border:2px solid var(--linha);border-radius:16px;padding:16px;cursor:pointer;background:#fff}
+.kit input{position:absolute;opacity:0}
+.kit.ativo{border-color:var(--azul);background:#F7FAFF;box-shadow:0 0 0 3px var(--azul-claro)}
+.kit .l1{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.kit b{font-size:19px}
+.kit .valor{font:800 26px Spartan,sans-serif}
+.kit .l2{display:flex;justify-content:space-between;gap:10px;color:var(--grafite);font-size:15px;margin-top:4px}
+.kit .eco{color:var(--verde);font-weight:800;white-space:nowrap}
+.etq{position:absolute;top:-11px;right:14px;background:var(--coral);color:#fff;font-size:12px;font-weight:800;letter-spacing:.04em;padding:3px 10px;border-radius:99px;text-transform:uppercase}
+.comprar{margin-top:16px}
+.confianca{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px;font-size:14px;color:var(--grafite);margin-top:12px}
+.bloco{padding:34px 0;border-top:1px solid var(--linha)}
+.bloco h2{font-size:clamp(25px,5vw,34px);margin-bottom:14px}
+.grade2{display:grid;gap:18px}
+.card{background:var(--nevoa);border-radius:18px;overflow:hidden}
+.card video,.card img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.card div{padding:14px 16px 18px}
+.card h3{font-size:21px;margin-bottom:6px}
+.card p{margin:0;color:var(--grafite);font-size:16px}
+.caixa{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;list-style:none;padding:0;margin:16px 0 0}
+.caixa li{background:var(--nevoa);border-radius:12px;padding:12px 14px;font-weight:700;font-size:16px}
+table{width:100%;border-collapse:collapse;font-size:16px}
+td{padding:11px 4px;border-bottom:1px solid var(--linha);vertical-align:top}
+td:first-child{color:var(--grafite);width:44%}
+.fixo{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--linha);padding:10px 14px calc(10px + env(safe-area-inset-bottom));z-index:6;display:none}
+.fixo .btn{padding:14px;font-size:18px}
+@media (max-width:899px){.fixo.mostrar{display:block}body{padding-bottom:84px}}
+@media (min-width:900px){.topo{grid-template-columns:1.05fr 1fr;align-items:start}.galeria{position:sticky;top:80px}.grade2{grid-template-columns:1fr 1fr}.caixa{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+.cena-casa{margin:22px 0 30px}
+.cena-casa img{display:block;width:100%;height:auto;border-radius:14px}
+.cena-casa h3{margin:14px 0 4px;font-size:22px}
+.cena-casa p{margin:0;line-height:1.55}
+.atendimento-loja{padding:18px 20px;background:#f0f5fa;border-radius:12px;overflow-wrap:anywhere}
+.atendimento-loja a{color:#06489f;text-decoration:underline}
+footer .contato-loja{color:inherit;text-decoration:underline}
+
+</style>
+</head>
+<body>
+<div class="faixa">FRETE GRÁTIS para todo o Brasil · Pix ou cartão em até 12x</div>
+<header class="cab"><div class="wrap largo"><img src="../marca/ouvimais-horizontal-cor.svg" alt="Ouvi Mais" width="150" height="30"><a class="mini" href="#comprar">Comprar</a></div></header>
+
+<main class="wrap largo">
+<section class="topo" id="comprar">
+<div class="galeria">
+<div class="principal"><img id="foto" src="../pv/branco-01-kit-1-par.jpg" alt="Kit Ouvi Mais"></div>
+<div class="miniaturas" id="minis"></div>
+</div>
+<div>
+<span class="marca-tag">Site oficial Ouvi Mais</span>
+<h1>Aparelho Auditivo Recarregável Ouvi Mais</h1>
+<ul class="bullets">
+<li>Do tamanho da ponta do dedo, fica <b>dentro da orelha</b></li>
+<li>Realça a voz e <b>reduz o barulho</b> de fundo</li>
+<li><b>Recarregável</b>: 25 h por carga, 90 h com o estojo</li>
+<li>Liga e desliga sozinho, volume com memória</li>
+<li><b>À prova d'água</b> até 3 metros</li>
+</ul>
+
+<div class="rotulo">1. Escolha a cor</div>
+<div class="cores" id="cores">
+<button type="button" data-cor="branco" class="ativo"><i style="background:#F4F1EA"></i>Branco</button>
+<button type="button" data-cor="escuro"><i style="background:#1B2A44"></i>Escuro</button>
+</div>
+
+<div class="rotulo">2. Escolha o kit</div>
+<div class="kits" id="kits">
+<label class="kit" data-kit="1"><input type="radio" name="kit" value="1"><div class="l1"><b>1 par</b><span class="valor">R$ 297</span></div><div class="l2"><span>2 aparelhos + estojo + cabo + ponteiras</span></div></label>
+<label class="kit ativo" data-kit="2"><span class="etq">Leve 2 · economize R$ 97</span><input type="radio" name="kit" value="2" checked><div class="l1"><b>2 pares</b><span class="valor">R$ 497</span></div><div class="l2"><span>Um para você e outro para quem você ama</span><span class="eco">R$ 248,50 o par</span></div></label>
+</div>
+
+<a class="btn comprar" id="btn-comprar" aria-disabled="true">Comprar agora<small>Frete grátis · Pix ou cartão em até 12x</small></a>
+<div class="confianca"><span>🔒 Compra segura</span><span>90 dias para testar</span><span>10 anos de garantia</span></div>
+</div>
+</section>
+
+<div class="selos"><img src="../pv/selo-garantia.png" alt="Garantia de 90 dias" loading="lazy" width="760" height="220"><img src="../pv/selo-prova-dagua.png" alt="À prova d'água até 3 m" loading="lazy" width="760" height="220"><img src="../pv/selo-frete-gratis.png" alt="Frete grátis" loading="lazy" width="760" height="220"></div>
+
+<section class="bloco">
+<h2>Volte a ouvir quem você ama<span class="pt">.</span></h2>
+<p>Chega de pedir para repetir, de TV no último volume e de ficar de fora da conversa. O Ouvi Mais é pequeno, simples e fica dentro da orelha, sem clínica e sem consulta.</p>
+<div class="midia"><picture class="anim"><source srcset="../pv/v02-antes-depois.avif" type="image/avif"><img src="../pv/v02-antes-depois.gif" alt="" width="960" height="540" loading="eager" fetchpriority="high" decoding="async" style="background:#eef3f8 url(../pv/v02-antes-depois.jpg) center/cover"></picture></div>
+</section>
+
+<section class="bloco">
+<h2>Por que o Ouvi Mais é diferente</h2>
+<div class="grade2">
+<div class="card"><picture class="anim"><source srcset="../pv/v07-discreto.avif" type="image/avif"><img src="../pv/v07-discreto.gif" alt="" width="960" height="540" loading="lazy" decoding="async" style="background:#eef3f8 url(../pv/v07-discreto.jpg) center/cover"></picture><div><h3>Discreto</h3><p>Tem o tamanho da ponta do dedo e fica rente, dentro da orelha. Quase ninguém percebe.</p></div></div>
+<div class="card"><picture class="anim"><source srcset="../pv/v09-menos-ruido.avif" type="image/avif"><img src="../pv/v09-menos-ruido.gif" alt="" width="960" height="540" loading="lazy" decoding="async" style="background:#eef3f8 url(../pv/v09-menos-ruido.jpg) center/cover"></picture><div><h3>Menos barulho, mais voz</h3><p>O chip digital realça a voz, abaixa o ruído de fundo e corta a microfonia.</p></div></div>
+<div class="card"><picture class="anim"><source srcset="../pv/v05-recarga.avif" type="image/avif"><img src="../pv/v05-recarga.gif" alt="" width="960" height="540" loading="lazy" decoding="async" style="background:#eef3f8 url(../pv/v05-recarga.jpg) center/cover"></picture><div><h3>Sem pilha, nunca mais</h3><p>25 horas por carga. O estojo magnético guarda mais de 90 horas e carrega com cabo USB-C.</p></div></div>
+<div class="card"><picture class="anim"><source srcset="../pv/v04-facil.avif" type="image/avif"><img src="../pv/v04-facil.gif" alt="" width="960" height="540" loading="lazy" decoding="async" style="background:#eef3f8 url(../pv/v04-facil.jpg) center/cover"></picture><div><h3>Liga sozinho</h3><p>Saiu do estojo, ligou. Voltou para o estojo, desligou. O volume é uma rodinha com memória.</p></div></div>
+<div class="card"><picture class="anim"><source srcset="../pv/v10-resistente.avif" type="image/avif"><img src="../pv/v10-resistente.gif" alt="" width="960" height="540" loading="lazy" decoding="async" style="background:#eef3f8 url(../pv/v10-resistente.jpg) center/cover"></picture><div><h3>À prova d'água</h3><p>Suor, chuva ou um mergulho sem querer: aguenta até 3 metros debaixo d'água.</p></div></div>
+<div class="card"><picture class="anim"><source srcset="../pv/v08-ponteiras.avif" type="image/avif"><img src="../pv/v08-ponteiras.gif" alt="" width="960" height="540" loading="lazy" decoding="async" style="background:#eef3f8 url(../pv/v08-ponteiras.jpg) center/cover"></picture><div><h3>Confortável em qualquer orelha</h3><p>Ponteiras de silicone em 3 tamanhos. Você escolhe a que encaixa melhor.</p></div></div>
+</div>
+</section>
+
+<section class="bloco">
+<div id="em-casa"><h2>Uma conversa em frente à TV</h2><figure class="cena-casa"><img src="../pv/conversa-na-sala.webp" width="1100" height="730" loading="lazy" alt="Mãe e filha conversam no sofá, com o controle da televisão na mão da filha."></figure><h3>No intervalo da novela</h3><p>A filha pega o controle e pergunta o que a mãe achou do último capítulo. Se você experimentar o aparelho nessa situação, observe se dá para acompanhar a conversa no volume de TV que a família costuma usar.</p></div>
+</section>
+
+<section class="bloco">
+<h2>O que vem na caixa</h2>
+<div class="midia"><picture class="anim"><source srcset="../pv/v06-abrir-caixa.avif" type="image/avif"><img src="../pv/v06-abrir-caixa.gif" alt="" width="960" height="540" loading="lazy" decoding="async" style="background:#eef3f8 url(../pv/v06-abrir-caixa.jpg) center/cover"></picture></div>
+<ul class="caixa"><li>2 aparelhos (1 par)</li><li>Estojo de recarga magnético</li><li>Cabo USB-C</li><li>Ponteiras em 3 tamanhos</li></ul>
+<p style="margin-top:12px;color:var(--grafite);font-size:16px">No kit de 2 pares, vem tudo em dobro.</p>
+</section>
+
+<section class="bloco">
+<h2>Ficha técnica</h2>
+<table>
+<tr><td>Tipo</td><td>Intra-auricular (dentro da orelha)</td></tr>
+<tr><td>Som</td><td>Chip digital com redução de ruído e controle de microfonia</td></tr>
+<tr><td>Volume</td><td>Rodinha física em cada aparelho, com memória</td></tr>
+<tr><td>Bateria</td><td>Mais de 25 h por carga · mais de 90 h com o estojo</td></tr>
+<tr><td>Recarga</td><td>Estojo magnético com indicador de bateria, cabo USB-C</td></tr>
+<tr><td>Liga e desliga</td><td>Automático ao tirar e ao guardar no estojo</td></tr>
+<tr><td>Água</td><td>À prova d'água até 3 metros</td></tr>
+<tr><td>Ponteiras</td><td>Silicone, 3 tamanhos</td></tr>
+<tr><td>Cores</td><td>Branco e escuro</td></tr>
+</table>
+</section>
+
+<section class="bloco">
+<h2>90 dias para testar. 10 anos de garantia.</h2>
+<p>Use o Ouvi Mais em casa por 90 dias. Se não gostar, devolva e receba seu dinheiro de volta. E contra qualquer defeito de fabricação, são 10 anos de garantia.</p>
+<div class="selos"><img src="../pv/selo-garantia.png" alt="" loading="lazy" width="760" height="220"><img src="../pv/selo-compra-segura.png" alt="Compra segura" loading="lazy" width="760" height="220"><img src="../pv/selo-frete-gratis.png" alt="" loading="lazy" width="760" height="220"></div>
+<section class="selo-ra" id="reclame-aqui" aria-labelledby="titulo-ra1000">
+  <img src="../pv/ra1000-previa.png" alt="RA1000 Reclame AQUI" width="2029" height="1055" loading="lazy">
+  <div>
+    <h2 id="titulo-ra1000">Qualidade e Confiança que Você Pode Comprovar com o Ouvi Mais</h2>
+    <p>O <strong>RA1000 do Reclame AQUI é sinônimo de excelência e compromisso com os clientes.</strong> Com um atendimento dedicado, garantimos a sua satisfação. Você tem 90 dias para testar o Ouvi Mais em casa. Se não gostar, devolvemos o seu dinheiro. Somos transparentes e estamos sempre prontos para ajudar com qualquer dúvida ou necessidade. Escolha o Ouvi Mais e experimente a qualidade que só nós podemos oferecer!</p>
+  </div>
+</section>
+</section>
+
+<section class="bloco faq">
+<h2>Perguntas frequentes</h2>
+<details><summary>Preciso de consulta ou receita?</summary><p>Não. É só tirar do estojo, escolher a ponteira e ajustar o volume.</p></details>
+<details><summary>Quanto tempo dura a bateria?</summary><p>Mais de 25 horas por carga e mais de 90 horas com as recargas do estojo.</p></details>
+<details><summary>Posso molhar?</summary><p>Pode. Ele é à prova d'água até 3 metros.</p></details>
+<details><summary>Qual cor escolher?</summary><p>O branco fica mais discreto em pele clara; o escuro, em cabelos e peles mais escuras. Os dois funcionam igual.</p></details>
+<details><summary>Quanto tempo leva para chegar?</summary><p>Frete grátis pelos Correios, de 2 a 4 semanas, com código de rastreio.</p></details>
+<details><summary>Como pago?</summary><p>No Pix ou no cartão de crédito em até 12x.</p></details>
+<details><summary>E se eu não gostar?</summary><p>Você tem 90 dias para testar. Se não gostar, devolve e recebe o dinheiro de volta.</p></details>
+</section>
+
+<section class="bloco" style="text-align:center">
+<h2>Volte a ouvir quem você ama<span class="pt">.</span></h2>
+<p>2 pares por R$ 497, com frete grátis.</p>
+<a class="btn" href="#comprar">Escolher meu kit</a>
+</section>
+</main>
+
+<div class="fixo" id="fixo"><a class="btn" href="#comprar">Comprar agora · frete grátis</a></div>
+
+<footer><div class="wrap largo"><img src="../marca/ouvimais-horizontal-negativo.svg" alt="Ouvi Mais"><p>SCL Negócios Digitais Ltda. · CNPJ 69.383.878/0001-50<br><a class="contato-loja" href="mailto:rocketagencia@gmail.com">Atendimento da loja</a></p><p>COMPRA SEGURA PROCESSADA PELA Appmax Plataforma de Vendas Ltda.<br>© 2026 Ouvi Mais. Todos os direitos reservados.</p>
+<picture class="pagamentos">
+<source media="(max-width: 419px)" srcset="../pv/pagamentos-compacto.webp" width="349" height="99">
+<img src="../pv/pagamentos.webp" width="565" height="46" loading="lazy" decoding="async" alt="Formas de pagamento: Visa, Mastercard, Elo, American Express, Hipercard, Diners Club e Pix.">
+</picture>
+</div></footer>
+
+<script>
+(function(){
+var FOTOS={branco:['branco-01-kit-1-par','branco-01-kit-2-pares','branco-03-no-ouvido','branco-04-estojo-aberto','comum-07-ponteiras-3-tamanhos'],escuro:['escuro-01-kit-1-par','escuro-01-kit-2-pares','escuro-03-no-ouvido','escuro-04-estojo-aberto','comum-07-ponteiras-3-tamanhos']};
+var cor='branco',kit='2';
+var foto=document.getElementById('foto'),minis=document.getElementById('minis'),btn=document.getElementById('btn-comprar');
+function galeria(){minis.innerHTML='';FOTOS[cor].forEach(function(n,i){var b=document.createElement('button');b.type='button';b.innerHTML='<img src="../pv/'+n+'.jpg" alt="">';b.onclick=function(){foto.src='../pv/'+n+'.jpg';[].forEach.call(minis.children,function(x){x.classList.remove('ativo')});b.classList.add('ativo')};minis.appendChild(b)});
+ var i=kit==='2'?1:0;foto.src='../pv/'+FOTOS[cor][i]+'.jpg';minis.children[i].classList.add('ativo')}
+document.querySelectorAll('#cores button').forEach(function(b){b.onclick=function(){cor=b.dataset.cor;document.querySelectorAll('#cores button').forEach(function(x){x.classList.toggle('ativo',x===b)});galeria()}});
+document.querySelectorAll('.kit').forEach(function(l){l.addEventListener('click',function(){kit=l.dataset.kit;l.querySelector('input').checked=true;document.querySelectorAll('.kit').forEach(function(x){x.classList.toggle('ativo',x===l)});galeria()})});
+galeria();
+var fixo=document.getElementById('fixo'),topo=document.getElementById('comprar');
+new IntersectionObserver(function(e){fixo.classList.toggle('mostrar',!e[0].isIntersecting)}).observe(btn);
+})();
+</script>
+</body>
+</html>
