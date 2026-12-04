@@ -70,6 +70,9 @@ article p{font-size:19px}
 .atendimento-loja a{color:#06489f;text-decoration:underline}
 
 </style>
+<!-- UTMify pixel + UTMs -->
+<script>window.pixelId="6b121520b15321cacedeee66";var a=document.createElement("script");a.setAttribute("async","");a.setAttribute("defer","");a.setAttribute("src","https://cdn.utmify.com.br/scripts/pixel/pixel.js");document.head.appendChild(a);</script>
+<script src="https://cdn.utmify.com.br/scripts/utms/latest.js" data-utmify-prevent-xcod-sck data-utmify-prevent-subids data-utmify-ignore-iframe data-utmify-is-cartpanda async defer></script>
 </head>
 <body>
 <header class="topo"><div class="wrap"><div class="portal">Bem-Estar <span>60+</span></div></div></header>
@@ -195,6 +198,21 @@ function atualiza(){foto.src='pv/'+cor+'-01-kit-'+(kit==='2'?'2-pares':'1-par')+
 document.querySelectorAll('#cores button').forEach(function(b){b.onclick=function(){cor=b.dataset.cor;document.querySelectorAll('#cores button').forEach(function(x){x.classList.toggle('ativo',x===b)});atualiza()}});
 document.querySelectorAll('.kit').forEach(function(l){l.addEventListener('click',function(){kit=l.dataset.kit;l.querySelector('input').checked=true;document.querySelectorAll('.kit').forEach(function(x){x.classList.toggle('ativo',x===l)});atualiza()})});
 atualiza();})();
+</script>
+<script>
+(function(){
+var C={branco:{"1":"https://pagamentosprotegidos.com/checkout/215030095:1","2":"https://pagamentosprotegidos.com/checkout/215030097:1"},
+escuro:{"1":"https://pagamentosprotegidos.com/checkout/215030096:1","2":"https://pagamentosprotegidos.com/checkout/215030099:1"}};
+var b=document.getElementById("btn-comprar");if(!b)return;
+function base(){var c=document.querySelector("#cores button.ativo");c=c&&c.dataset.cor||"branco";var k=document.querySelector('input[name="kit"]:checked');k=k&&k.value||"2";return C[c][k]}
+function monta(){var u=new URL(base());var add=function(v,n){if(!u.searchParams.has(n))u.searchParams.set(n,v)};
+ new URLSearchParams(location.search).forEach(add);
+ try{var at=new URL(b.href);if(at.host===u.host)at.searchParams.forEach(add)}catch(e){}
+ return u.href}
+b.removeAttribute("aria-disabled");b.href=monta();
+document.querySelectorAll("#cores button,.kit").forEach(function(e){e.addEventListener("click",function(){setTimeout(function(){b.href=monta()},0)})});
+b.addEventListener("click",function(){b.href=monta()});
+})();
 </script>
 </body>
 </html>
